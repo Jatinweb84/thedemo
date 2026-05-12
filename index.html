@@ -556,6 +556,436 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 18px; color: var(--ivory); font-weight: 600;
     }
+
+    .footer-logo span { color: var(--gold); }
+    .footer-text { font-size: 10px; color: rgba(247,243,238,0.3); letter-spacing: 0.1em; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(247,243,238,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(247,243,238,0.4); font-size: 12px;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RATING BADGE ── */
+    .rating-badge {
+      position: fixed; bottom: 36px; right: 36px; z-index: 50;
+      background: var(--charcoal);
+      border: 1px solid rgba(184,151,74,0.3);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+      animation: fadeIn 1.5s ease 2s both;
+    }
+    .rating-stars { color: var(--gold); font-size: 11px; letter-spacing: 2px; }
+    .rating-info { font-size: 9px; color: rgba(247,243,238,0.5); line-height: 1.5; }
+    .rating-info strong { display: block; color: var(--ivory); font-size: 14px; font-family: 'Cormorant Garamond', serif; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 120px 24px 60px; min-height: 70vh; }
+      .hero-right { display: none; }
+      .intro { grid-template-columns: 1fr; gap: 0; padding: 60px 24px; }
+      .section-number { font-size: 80px; }
+      .services-section { padding: 80px 24px; }
+      .services-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; grid-template-rows: auto; padding: 0 24px; }
+      .portfolio-item:first-child { grid-row: auto; }
+      .portfolio-item { height: 240px; }
+      .philosophy { grid-template-columns: 1fr; padding: 60px 24px; }
+      .philosophy-image { display: none; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+      .rating-badge { display: none; }
+      #cursor, #cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">The Devisal<br><span>Interiors</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Consultation</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Indore's Premier Design Studio</div>
+      <h1 class="hero-heading">
+        Where <em>Space</em><br>Becomes<br>Art
+      </h1>
+      <p class="hero-sub">Residential & commercial interiors crafted with intention, beauty, and uncompromising quality — Nipania, Indore.</p>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-top"></div>
+      <div class="hero-right-bottom"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span>Residential Design</span>
+      <span>Commercial Interiors</span>
+      <span>Turnkey Projects</span>
+      <span>Vastu Consultation</span>
+      <span>3D Visualization</span>
+      <span>Architectural Design</span>
+      <span>Custom Furniture</span>
+      <span>Luxury Hotels & Cafés</span>
+      <span>Residential Design</span>
+      <span>Commercial Interiors</span>
+      <span>Turnkey Projects</span>
+      <span>Vastu Consultation</span>
+      <span>3D Visualization</span>
+      <span>Architectural Design</span>
+      <span>Custom Furniture</span>
+      <span>Luxury Hotels & Cafés</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="section-number reveal">01</div>
+    <div class="intro-content">
+      <div class="section-label reveal">About The Studio</div>
+      <h2 class="intro-heading reveal">
+        Turning <em>Dreams</em><br>Into Reality —<br>Within Your Budget
+      </h2>
+      <p class="intro-text reveal reveal-delay-1">
+        The Devisal Interiors & Architecture is Indore's award-recognised design studio, blending innovation with deep understanding of our clients' aspirations. From boutique hotels and luxury restaurants to intimate residences, we design with the interplay of architecture and space, form and function, colour and material.
+      </p>
+      <div class="stat-row reveal reveal-delay-2">
+        <div class="stat">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Rated on JustDial</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">146+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">PAN</div>
+          <div class="stat-label">India Service</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="services-header">
+      <h2 class="services-heading reveal">Our <em>Services</em><br>& Expertise</h2>
+      <p class="services-desc reveal">Comprehensive design and architecture solutions tailored to every vision, scale, and budget.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🏠</span>
+        <div class="service-num">01</div>
+        <div class="service-title">Residential Interiors</div>
+        <p class="service-text">From apartments to villas, we transform living spaces into personal sanctuaries — balancing comfort, aesthetics, and personality.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-icon">🏢</span>
+        <div class="service-num">02</div>
+        <div class="service-title">Commercial Design</div>
+        <p class="service-text">Offices, showrooms, restaurants, and hotels — spaces that project your brand and inspire the people within them.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-icon">📐</span>
+        <div class="service-num">03</div>
+        <div class="service-title">Architecture & Planning</div>
+        <p class="service-text">Full architectural design and project management consultancy — from concept sketch to construction delivery.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-icon">🔮</span>
+        <div class="service-num">04</div>
+        <div class="service-title">3D Visualisation</div>
+        <p class="service-text">Photorealistic 3D renders and walkthroughs so you can see and feel your space before a single brick is laid.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-icon">🌿</span>
+        <div class="service-num">05</div>
+        <div class="service-title">Vastu & Feng Shui</div>
+        <p class="service-text">Certified Vastu consultation integrated seamlessly into your design for harmony, prosperity, and wellbeing.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-icon">🔑</span>
+        <div class="service-num">06</div>
+        <div class="service-title">Turnkey Projects</div>
+        <p class="service-text">End-to-end execution — design, procurement, construction, custom furniture, lighting, and handover. One call, zero stress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="portfolio-header">
+      <h2 class="portfolio-heading reveal">Selected<br><em>Projects</em></h2>
+      <a href="#contact" class="portfolio-link reveal">View All Work →</a>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80" alt="Luxury Living" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Residential · Indore</div>
+            <div class="portfolio-name">Luxury Living Space</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Modern Kitchen" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Residential · Kitchen</div>
+            <div class="portfolio-name">Contemporary Kitchen</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Office Design" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Commercial · Office</div>
+            <div class="portfolio-name">Executive Workspace</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80" alt="Bedroom Design" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Residential · Bedroom</div>
+            <div class="portfolio-name">Serene Master Suite</div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant Design" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Commercial · F&B</div>
+            <div class="portfolio-name">Boutique Restaurant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="about">
+    <div class="philosophy-image reveal">
+      <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&q=80" alt="Interior Philosophy" loading="lazy" />
+    </div>
+    <div>
+      <div class="section-label reveal">Our Philosophy</div>
+      <p class="philosophy-quote reveal">
+        "Design is the <span>silent ambassador</span> of your values — we make it speak volumes."
+      </p>
+      <p class="philosophy-body reveal reveal-delay-1">
+        At The Devisal Interiors & Architecture, we believe every space has an untold story. Our design philosophy is rooted in the interplay between architecture and space, form and function, colour and material — all while upholding principles of economy and integrity.
+      </p>
+      <p class="philosophy-body reveal reveal-delay-2">
+        We create modern and authentic designs that align with contemporary tastes while honouring the individuality of every client. Whether it's a 2BHK in Nipania or a flagship restaurant in the heart of Indore, each project receives the same meticulous attention and creative passion.
+      </p>
+      <div class="philosophy-author reveal reveal-delay-3">The Devisal Studio, Indore</div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section" id="process">
+    <div class="process-inner">
+      <div class="process-header">
+        <div class="section-label reveal" style="justify-content:center">How We Work</div>
+        <h2 class="process-heading reveal">The Design <em>Journey</em></h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-circle">01</div>
+          <div class="step-title">Consultation</div>
+          <p class="step-text">We listen deeply — your aspirations, lifestyle, budget. Every great design starts with understanding you.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-circle">02</div>
+          <div class="step-title">Concept & 3D</div>
+          <p class="step-text">Mood boards, 3D layouts, and photorealistic renders so you can experience the space before construction.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-circle">03</div>
+          <div class="step-title">Execution</div>
+          <p class="step-text">Our skilled craftsmen and project managers bring the design to life with precision and quality control.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-circle">04</div>
+          <div class="step-title">Handover</div>
+          <p class="step-text">We deliver a complete, styled space — furniture, lighting, accessories — ready for you to live and love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-header">
+      <div class="section-label reveal">Client Words</div>
+      <h2 class="testimonials-heading reveal">What Our <em>Clients</em><br>Have to Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"They understood our vision immediately. The end result was beyond what we imagined — stunning, functional, and delivered on time."</p>
+        <div class="testi-author"><strong>Priya & Rohit Sharma</strong>Residential Client · Nipania, Indore</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The Devisal team transformed our office into a space that genuinely reflects our brand. Clients walk in and are immediately impressed."</p>
+        <div class="testi-author"><strong>Aakash Gupta</strong>Commercial Client · Vijay Nagar, Indore</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Their Vastu integration was seamless. The apartment feels harmonious and beautiful — we couldn't be happier with the result."</p>
+        <div class="testi-author"><strong>Sunita Malhotra</strong>Residential Client · Indore</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-label reveal" style="color:var(--gold-light)">Get In Touch</div>
+        <h2 class="contact-heading reveal">Let's Build<br>Something <em>Beautiful</em><br>Together</h2>
+        <p class="contact-body reveal">Ready to transform your space? Book a free consultation and let's discuss your vision, budget, and timeline.</p>
+        <div class="contact-details">
+          <div class="contact-detail reveal">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <strong>Studio Address</strong>
+              Near Bhawans School, Balaji Skyz,<br>Nipania, Indore, Madhya Pradesh 452010
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-1">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <strong>Phone</strong>
+              +91 95225 51543
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-2">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <strong>Working Hours</strong>
+              Monday – Saturday: 9:00 AM – 8:00 PM<br>Sunday: Closed
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon">📸</div>
+            <div class="contact-detail-text">
+              <strong>Instagram</strong>
+              @devisalinteriors
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Ramesh Kumar" />
+          </div>
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label>Project Type</label>
+          <select>
+            <option value="">Select service…</option>
+            <option>Residential Interior Design</option>
+            <option>Commercial Interior Design</option>
+            <option>Turnkey Project</option>
+            <option>Architectural Design</option>
+            <option>Vastu Consultation</option>
+            <option>3D Visualisation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Tell Us About Your Space</label>
+          <textarea rows="4" placeholder="Describe your project, budget range, location…"></textarea>
+        </div>
+        <button class="form-btn" onclick="alert('Thank you! The Devisal team will contact you within 24 hours.')">Send Enquiry →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">The Devisal <span>Interiors</span><br><small style="font-size:10px;letter-spacing:0.15em;font-weight:300;color:rgba(247,243,238,0.4)">& Architecture · Indore</small></div>
+      <div class="footer-text">© 2025 The Devisal Interiors & Architecture. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/devisalinteriors/" target="_blank" title="Instagram">ig</a>
+        <a href="tel:+919522551543" title="Call">☎</a>
+        <a href="https://maps.app.goo.gl/K2EZtSMQ6SYi2X9h9" target="_blank" title="Map">↗</a>
+      </div>
+    </div>
+  </footer>
+
 /*rating badge */
 <div class="rating-badge">
     <div>
